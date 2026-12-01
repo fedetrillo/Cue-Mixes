@@ -5,8 +5,7 @@ Mixes builds LUNA's four cue mixes from your faders in one click; then give the 
 voice or the drummer more click, by group or by channel, and copy one cue to another.
 
 <p>
-  <img src="docs/screenshot-dark.png" alt="Cue Mixes, dark theme" width="460">
-  <img src="docs/screenshot-grey.png" alt="Cue Mixes, grey theme" width="460">
+  <img src="docs/screenshot.png" alt="Cue Mixes" width="900">
 </p>
 
 ## Features

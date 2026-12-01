@@ -3,11 +3,12 @@
   "id": "com.fedetrillo.cuemixes",
   "title": "Cue Mixes",
   "name": "Cue Mixes",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "manufacturer": "Fede Trillo",
   "contact": "fedetrillo@gmail.com",
   "description": [
-    "Every musician gets the headphone mix they ask for, and your main mix is never touched. Cue Mixes builds LUNA's four cue mixes from your faders in one click; then give the singer more voice or the drummer more click, by group or by channel, and copy one cue to another."
+    "Every musician gets the headphone mix they ask for, and your main mix is never touched. Cue Mixes builds LUNA's four cue mixes from your faders in one click; then give the singer more voice or the drummer more click, by group or by channel, and copy one cue to another.",
+    " Two skins: a LUNA-style look or the original."
   ],
   "categories": [
     "Recording",
@@ -25,5 +26,6 @@
   "floating": true,
   "show_with_session": true,
   "width": 1000,
-  "height": 600
+  "height": 600,
+  "unload_on_close": true
 }
