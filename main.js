@@ -7,7 +7,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const C = window.CueLogic;
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const KEY = 'com.fedetrillo.cuemixes.';
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } },
@@ -55,6 +55,15 @@
   const COLORS = ['yellow', 'orange', 'red', 'green', 'blue', 'pink', 'purple'];
 
   // The guide: its texts, in every language.
+  for (const [c, v] of Object.entries({
+    en: { cueMute: 'Mute this cue: the headphones go silent, the mix stays as it is', muteAll: 'Mute cues', muteAllT: 'Mute or unmute the four cues at once, for example to listen back on the speakers', sMutedAll: 'Cues muted', sUnmutedAll: 'Cues back on' },
+    es: { cueMute: 'Silenciar este cue: los auriculares callan y la mezcla del cue no cambia', muteAll: 'Silenciar cues', muteAllT: 'Silencia o reactiva los cuatro cues a la vez, por ejemplo para escuchar por los monitores', sMutedAll: 'Cues silenciados', sUnmutedAll: 'Cues activos de nuevo' },
+    ca: { cueMute: 'Silenciar aquest cue: els auriculars callen i la mescla del cue no canvia', muteAll: 'Silenciar cues', muteAllT: 'Silencia o reactiva els quatre cues alhora, per exemple per escoltar pels monitors', sMutedAll: 'Cues silenciats', sUnmutedAll: 'Cues actius de nou' },
+    fr: { cueMute: 'Couper ce cue : le casque se tait, le mix du cue reste tel quel', muteAll: 'Couper les cues', muteAllT: 'Coupe ou rétablit les quatre cues d’un coup, par exemple pour écouter sur les enceintes', sMutedAll: 'Cues coupés', sUnmutedAll: 'Cues rétablis' },
+    de: { cueMute: 'Diesen Cue stummschalten: der Kopfhörer schweigt, der Cue-Mix bleibt wie er ist', muteAll: 'Cues stumm', muteAllT: 'Schaltet alle vier Cues auf einmal stumm oder wieder an, z. B. zum Abhören über die Lautsprecher', sMutedAll: 'Cues stummgeschaltet', sUnmutedAll: 'Cues wieder an' },
+    it: { cueMute: 'Muto questo cue: le cuffie tacciono, il mix del cue resta com’è', muteAll: 'Muto cue', muteAllT: 'Mette in muto o riattiva i quattro cue insieme, per esempio per ascoltare sulle casse', sMutedAll: 'Cue in muto', sUnmutedAll: 'Cue di nuovo attivi' },
+    pt: { cueMute: 'Silenciar este cue: os auscultadores calam-se e a mistura do cue não muda', muteAll: 'Silenciar cues', muteAllT: 'Silencia ou reativa os quatro cues de uma vez, por exemplo para ouvir nas colunas', sMutedAll: 'Cues silenciados', sUnmutedAll: 'Cues ativos de novo' },
+  })) Object.assign(I18N[c], v);
   for (const [c, v] of Object.entries({"en": {"help": "Quick guide", "helpBtn": "Guide", "tNext": "Next", "tBack": "Back", "tSkip": "Skip", "tDone": "Got it", "langT": "Choose your language", "langX": "The guide and the whole window will use it. You can change it later here, at the top right.", "zt": "Always at hand", "z": "Open this guide again whenever you need it with the Guide button.", "q1t": "One cue per musician", "q1": "Each column is one of LUNA’s four cue mixes. Type the musician’s name, and use the badge to pick the cue and its colour.", "q2t": "More of me", "q2": "Choose the musician’s own channels, then Volume turns them up or down against everything else.", "q3t": "Groups and channels", "q3": "One fader per group, and M mutes it in this cue. ▸ opens a group to adjust its channels one by one. The click is always there. Switch to Channels to see every channel.", "q4t": "Start from your mix", "q4": "From the mix copies your faders into this cue as a starting point. Copy and Paste take one cue into another; each keeps its own Volume.", "q5t": "For all the cues", "q5": "Pre- or post-fader sends, the session groups (Groups…), and your mix into all four cues at once. Your main mix never changes."}, "es": {"help": "Guía rápida", "helpBtn": "Guía", "tNext": "Siguiente", "tBack": "Atrás", "tSkip": "Saltar", "tDone": "Entendido", "langT": "Elige tu idioma", "langX": "La guía y toda la ventana lo usarán. Puedes cambiarlo luego aquí, arriba a la derecha.", "zt": "Siempre a mano", "z": "Vuelve a esta guía cuando la necesites con el botón Guía.", "q1t": "Un cue por músico", "q1": "Cada columna es uno de los cuatro cues de LUNA. Escribe el nombre del músico y, con la etiqueta, elige el cue y su color.", "q2t": "Más de mí", "q2": "Elige los canales del propio músico y Volumen los sube o baja respecto al resto.", "q3t": "Grupos y canales", "q3": "Un fader por grupo, y M lo silencia en este cue. ▸ abre un grupo para ajustar sus canales uno a uno. El click siempre está. Cambia a Canales para verlos todos.", "q4t": "Empieza desde tu mezcla", "q4": "Desde la mezcla copia tus faders a este cue como punto de partida. Copiar y Pegar pasan un cue a otro; cada uno conserva su Volumen.", "q5t": "Para todos los cues", "q5": "Envíos pre o post-fader, los grupos de la sesión (Grupos…) y tu mezcla en los cuatro cues a la vez. Tu mezcla principal nunca cambia."}, "ca": {"help": "Guia ràpida", "helpBtn": "Guia", "tNext": "Següent", "tBack": "Enrere", "tSkip": "Saltar", "tDone": "Entesos", "langT": "Tria el teu idioma", "langX": "La guia i tota la finestra el faran servir. El pots canviar després aquí, a dalt a la dreta.", "zt": "Sempre a mà", "z": "Torna a aquesta guia quan la necessitis amb el botó Guia.", "q1t": "Un cue per músic", "q1": "Cada columna és un dels quatre cues de LUNA. Escriu el nom del músic i, amb l’etiqueta, tria el cue i el seu color.", "q2t": "Més de mi", "q2": "Tria els canals del mateix músic i Volum els puja o abaixa respecte a la resta.", "q3t": "Grups i canals", "q3": "Un fader per grup, i M el silencia en aquest cue. ▸ obre un grup per ajustar-ne els canals un a un. El click sempre hi és. Canvia a Canals per veure’ls tots.", "q4t": "Comença des de la teva mescla", "q4": "Des de la mescla copia els teus faders a aquest cue com a punt de partida. Copiar i Enganxar passen un cue a un altre; cadascun conserva el seu Volum.", "q5t": "Per a tots els cues", "q5": "Envios pre o post-fader, els grups de la sessió (Grups…) i la teva mescla als quatre cues alhora. La teva mescla principal no canvia mai."}, "fr": {"help": "Guide rapide", "helpBtn": "Guide", "tNext": "Suivant", "tBack": "Retour", "tSkip": "Passer", "tDone": "Compris", "langT": "Choisissez votre langue", "langX": "Le guide et toute la fenêtre l’utiliseront. Vous pourrez la changer ici, en haut à droite.", "zt": "Toujours à portée", "z": "Rouvrez ce guide quand vous voulez avec le bouton Guide.", "q1t": "Un cue par musicien", "q1": "Chaque colonne est l’un des quatre cues de LUNA. Tapez le nom du musicien et, avec l’étiquette, choisissez le cue et sa couleur.", "q2t": "Plus de moi", "q2": "Choisissez les canaux du musicien lui-même : Volume les monte ou les baisse par rapport au reste.", "q3t": "Groupes et canaux", "q3": "Un fader par groupe, et M le coupe dans ce cue. ▸ ouvre un groupe pour régler ses canaux un par un. Le clic est toujours là. Passez à Canaux pour les voir tous.", "q4t": "Partez de votre mix", "q4": "Depuis le mix copie vos faders dans ce cue comme point de départ. Copier et Coller passent un cue dans un autre ; chacun garde son Volume.", "q5t": "Pour tous les cues", "q5": "Envois pré ou post-fader, les groupes de la session (Groupes…) et votre mix dans les quatre cues d’un coup. Votre mix principal ne change jamais."}, "de": {"help": "Kurzanleitung", "helpBtn": "Anleitung", "tNext": "Weiter", "tBack": "Zurück", "tSkip": "Überspringen", "tDone": "Verstanden", "langT": "Wähle deine Sprache", "langX": "Die Anleitung und das ganze Fenster verwenden sie. Du kannst sie später hier oben rechts ändern.", "zt": "Immer zur Hand", "z": "Öffne diese Anleitung jederzeit wieder mit dem Button Anleitung.", "q1t": "Ein Cue pro Musiker", "q1": "Jede Spalte ist einer der vier Cue-Mixe von LUNA. Gib den Namen des Musikers ein und wähle mit dem Etikett den Cue und seine Farbe.", "q2t": "Mehr von mir", "q2": "Wähle die eigenen Kanäle des Musikers; Lautstärke hebt oder senkt sie gegenüber dem Rest.", "q3t": "Gruppen und Kanäle", "q3": "Ein Fader pro Gruppe, M schaltet sie in diesem Cue stumm. ▸ öffnet eine Gruppe, um ihre Kanäle einzeln einzustellen. Der Klick ist immer dabei. Wechsle zu Kanäle, um alle zu sehen.", "q4t": "Starte von deinem Mix", "q4": "Vom Mix übernimmt deine Fader als Ausgangspunkt in diesen Cue. Kopieren und Einfügen übertragen einen Cue in einen anderen; jeder behält seine Lautstärke.", "q5t": "Für alle Cues", "q5": "Pre- oder Post-Fader-Sends, die Gruppen der Session (Gruppen…) und dein Mix in alle vier Cues auf einmal. Dein Hauptmix ändert sich nie."}, "it": {"help": "Guida rapida", "helpBtn": "Guida", "tNext": "Avanti", "tBack": "Indietro", "tSkip": "Salta", "tDone": "Capito", "langT": "Scegli la tua lingua", "langX": "La guida e tutta la finestra la useranno. Puoi cambiarla poi qui, in alto a destra.", "zt": "Sempre a portata di mano", "z": "Riapri questa guida quando ti serve con il pulsante Guida.", "q1t": "Un cue per musicista", "q1": "Ogni colonna è uno dei quattro cue di LUNA. Scrivi il nome del musicista e, con l’etichetta, scegli il cue e il suo colore.", "q2t": "Più me", "q2": "Scegli i canali del musicista stesso: Volume li alza o li abbassa rispetto al resto.", "q3t": "Gruppi e canali", "q3": "Un fader per gruppo, e M lo silenzia in questo cue. ▸ apre un gruppo per regolarne i canali uno a uno. Il click c’è sempre. Passa a Canali per vederli tutti.", "q4t": "Parti dal tuo mix", "q4": "Dal mix copia i tuoi fader in questo cue come punto di partenza. Copia e Incolla passano un cue in un altro; ognuno mantiene il suo Volume.", "q5t": "Per tutti i cue", "q5": "Mandate pre o post-fader, i gruppi della sessione (Gruppi…) e il tuo mix in tutti e quattro i cue insieme. Il tuo mix principale non cambia mai."}, "pt": {"help": "Guia rápido", "helpBtn": "Guia", "tNext": "Seguinte", "tBack": "Voltar", "tSkip": "Saltar", "tDone": "Percebi", "langT": "Escolhe o teu idioma", "langX": "O guia e toda a janela vão usá-lo. Podes mudá-lo depois aqui, em cima à direita.", "zt": "Sempre à mão", "z": "Volta a este guia quando precisares com o botão Guia.", "q1t": "Um cue por músico", "q1": "Cada coluna é um dos quatro cues do LUNA. Escreve o nome do músico e, com a etiqueta, escolhe o cue e a sua cor.", "q2t": "Mais de mim", "q2": "Escolhe os canais do próprio músico: Volume sobe-os ou baixa-os em relação ao resto.", "q3t": "Grupos e canais", "q3": "Um fader por grupo, e M silencia-o neste cue. ▸ abre um grupo para ajustar os seus canais um a um. O click está sempre lá. Muda para Canais para os ver todos.", "q4t": "Começa pela tua mistura", "q4": "Da mistura copia os teus faders para este cue como ponto de partida. Copiar e Colar passam um cue para outro; cada um mantém o seu Volume.", "q5t": "Para todos os cues", "q5": "Envios pré ou pós-fader, os grupos da sessão (Grupos…) e a tua mistura nos quatro cues de uma vez. A tua mistura principal nunca muda."}})) Object.assign(I18N[c], v);
   let tour = null;
   let theme = store.get('theme') === 'grey' ? 'grey' : 'dark';
@@ -127,7 +136,7 @@
       return b;
     }));
     $('sendsLbl').textContent = t('sends');
-    $('groupsBtn').textContent = t('groupsBtn'); $('allFaders').textContent = t('allFaders');
+    $('groupsBtn').textContent = t('groupsBtn'); $('allFaders').textContent = t('allFaders'); $('muteAll').textContent = t('muteAll'); $('muteAll').title = t('muteAllT');
     app?.paint();
   }
   $('lang').onchange = () => { lang = $('lang').value; store.set('lang', lang); paintStatic(); };
@@ -331,6 +340,23 @@
       };
       label.ondblclick = () => { const tp = g.taper.value; if (tp) g.normalized.set(tp.toNormalized(0)).then(show).catch(() => undefined); };
     }
+    // The cue bus's own mute: silences the headphones without touching the cue's mix.
+    const busMute = (i) => { const bus = cueBus(i); return bus?.main?.controls?.byId?.('mute') ? bus.mute : null; };
+    function cueMuteFor(i, btn) {
+      const m = busMute(i);
+      btn.title = t('cueMute');
+      if (!m) { btn.disabled = true; return; }
+      const show = () => { btn.classList.toggle('on', !!m.on); cols[i]?.classList.toggle('muted', !!m.on); paintMuteAll(); };
+      show();
+      try { meterOffs.push(m.real.onChange(show)); } catch { /* no push */ }
+      btn.onclick = () => m.real.set(!m.on).then(show).catch((e) => say('error', { e: e.message }, 'bad'));
+    }
+    function paintMuteAll() {
+      const b = $('muteAll'); if (!b) return;
+      const ms = [0, 1, 2, 3].map(busMute).filter(Boolean);
+      b.disabled = !ms.length;
+      b.classList.toggle('on', ms.length > 0 && ms.every((m) => m.on));
+    }
     function minePicker(anchor, i) {
       const cue = S.cues[i];
       openPop(anchor, (p) => {
@@ -377,8 +403,9 @@
       const lvl = el('div', 'lvl'), mts = el('div', 'mts'), bars = [el('i'), el('i')];
       for (const b of bars) { const m = el('div', 'mt'); m.append(b); mts.append(m); }
       const vol = el('span', 'vol');
-      lvl.append(mts, vol);
-      meterFor(i, bars); volFor(i, vol);
+      const cm = el('button', 'm cm', 'M');
+      lvl.append(mts, vol, cm);
+      meterFor(i, bars); volFor(i, vol); cueMuteFor(i, cm);
       // More me.
       const me = el('div', 'me');
       const meh = el('div', 'meh'); const mv = el('span', 'mv', `${C.fmtDb(cue.more)} dB`);
@@ -477,6 +504,13 @@
       paintAll();
       paintDialog();
     }
+    $('muteAll').onclick = async () => {
+      const ms = [0, 1, 2, 3].map(busMute).filter(Boolean);
+      const on = !ms.every((m) => m.on);
+      try { await Promise.all(ms.map((m) => (m.on === on ? null : m.real.set(on)))); say(on ? 'sMutedAll' : 'sUnmutedAll', {}, 'ok', 3000); }
+      catch (e) { say('error', { e: e.message }, 'bad'); }
+      paintMuteAll();
+    };
     $('allFaders').onclick = () => { for (let i = 0; i < C.CUES; i++) fromFaders(i); paintAll(); say('sAll', {}, 'ok', 4000); };
 
     // ---- Groups dialog ---------------------------------------------------------------------------
@@ -558,7 +592,9 @@
         groups: S.groups.map((g) => ({ id: g.id, name: groupName(g), n: rows.filter((r) => S.assign[r.id] === g.id).length })),
         rows: rows.map((r) => ({ name: r.name, kind: r.kind, sub: !!r.sub, to: rows.find((x) => x.id === r.dest)?.name ?? null, group: S.assign[r.id] ?? null, cues: [0, 1, 2, 3].map((i) => { const o = cueOut(r, i); return o ? { db: o.gain.real.value, m: o.mute.on, en: o.controls.byId('enabled') ? o.enabled.real.value : null, pre: o.controls.byId('pre_fader') ? o.preFader.real.value : null } : null; }) })),
         cues: S.cues.map((c) => ({ name: c.name, color: c.color, more: c.more, mine: c.mine.length, g: c.gDb, c: Object.keys(c.cDb).length })),
-        log: log.slice(-40) }, null, 2);
+        log: log.slice(-40),
+        luna: await (async () => { try { await luna.gui.addOns.load(); const me = luna.gui.addOns.items.find((a) => String(a.addOnId.value).toLowerCase() === 'com.fedetrillo.cuemixes'); return { unloadOnClose: me ? me.unloadOnClose.value ?? 'not reported' : 'not found', ua: navigator.userAgent }; } catch (e) { return { error: String(e?.message ?? e), ua: navigator.userAgent }; } })(),
+        life: window.AddOnLife?.log() ?? [] }, null, 2);
       try { if (await AddOnCopy(text)) say('report', {}, 'ok', 5000); } catch { console.log(text); }
     };
 

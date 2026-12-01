@@ -72,7 +72,7 @@
     .ch input { flex: 1; min-width: 0; background: none; border: 0; font-size: 15px; font-weight: 800; padding: 0; border-bottom: 1px dashed transparent; }
     .ch input:hover { border-bottom-color: var(--edge); } .ch input:focus { outline: none; border-bottom-color: var(--acc); }
     .cn { font-size: 10px; font-weight: 800; color: var(--ink); background: var(--acc); border-radius: 6px; padding: 2px 6px; border: 0; white-space: nowrap; }
-    .lvl { display: grid; grid-template-columns: 1fr 34px; gap: 6px; align-items: center; }
+    .lvl { display: grid; grid-template-columns: 1fr 34px 20px; gap: 6px; align-items: center; }
     .mts { display: flex; flex-direction: column; gap: 3px; }
     .mt { height: 5px; border-radius: 3px; background: var(--well); overflow: hidden; }
     .mt i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3ddc84 0 70%, #ffd23f 85%, #ff5a6a 100%); background-size: var(--mw, 200px) 100%; }
@@ -106,6 +106,9 @@
     .gv { font-size: 10.5px; font-weight: 800; text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
     .m { width: 20px; height: 18px; padding: 0; border-radius: 5px; border: 1px solid var(--edge); background: var(--well); font-size: 9.5px; font-weight: 800; color: var(--dim); }
     .m.on { background: #ffd23f; color: #1f1600; border-color: transparent; }
+    .lvl .cm { justify-self: end; }
+    .lvl .cm.on, #muteAll.on { background: #ff5d5d; color: #fff; border-color: transparent; }
+    .muted .mts { opacity: .35; }
     .gr.off .gl, .gr.off .gv { opacity: .4; }
     .gr.gm .gl, .gr.gm .sl, .gr.gm .gv { opacity: .4; }
     .empty { color: var(--dim); font-size: 11px; text-align: center; padding: 12px 4px; }
@@ -180,6 +183,7 @@
       <span class="sp"></span>
       <button class="pill" id="groupsBtn"></button>
       <button class="pill" id="allFaders"></button>
+      <button class="pill" id="muteAll"></button>
     </section>
     <section id="cues"></section>
   </main>

@@ -29,6 +29,8 @@ voice or the drummer more click, by group or by channel, and copy one cue to ano
 - **Copy and paste:** copy one cue and paste it into another as a starting point; the musician's
   own volume and channels stay theirs.
 - **Pre- or post-fader** cue sends, a meter and level for each cue bus.
+- **Mute cues:** an M on each cue silences those headphones without changing the cue's mix, and
+  **Mute cues** silences all four at once, for listening back on the speakers in the same room.
 - **Safe:** opening Cue Mixes changes nothing anyone hears; new channels join without changing a
   cue; your main mix is never written. Names, colours, groups and cues are saved in the session
   itself, so they travel with it.

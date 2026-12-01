@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-01
+
+- **Mute a cue:** an M next to each cue's level silences that cue's headphones without touching its mix; M again brings it back as it was.
+- **Mute cues:** one button at the top mutes or unmutes all four cues at once, for listening back on the speakers in the same room. Suggested by Christoph V. Kaiser (Cherrytown Studio).
+- **Report:** Alt-click on the version also says how LUNA treats closing the window and when the page loaded, hid and showed, to help with support.
+
 ## 1.1.0 — 2026-11-30
 
 - **Solid colours:** the accent colour is now one flat colour, without gradients.
