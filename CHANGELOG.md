@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **LUNA Builder SDK 3.1.3:** `vendor/luna.global.js` is now the 3.1.3 build (was 3.1.2). The manifest drops the unused `engines` field.
+
 ## 1.2.0 — 2026-12-01
 
 - **Mute a cue:** an M next to each cue's level silences that cue's headphones without touching its mix; M again brings it back as it was.
